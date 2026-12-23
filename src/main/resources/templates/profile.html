@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - AI Resume Analyzer</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+            color: #1e293b;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #64748b;
+        }
+
+        .profile-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .profile-card h2 {
+            margin-bottom: 22px;
+        }
+
+        .detail {
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .detail:last-child {
+            border-bottom: none;
+        }
+
+        .detail span {
+            display: block;
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .detail strong {
+            font-size: 17px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .stat-card p {
+            color: #64748b;
+            margin-bottom: 12px;
+        }
+
+        .stat-card h2 {
+            color: #2563eb;
+            font-size: 30px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 22px;
+            background: #1e40af;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        @media(max-width: 650px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link rel="stylesheet" th:href="@{/css/theme.css}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>My Profile</h1>
+        <p>View your account information and resume analysis statistics.</p>
+    </div>
+
+    <div class="profile-card">
+        <h2>Account Information</h2>
+
+        <div class="detail">
+            <span>Full Name</span>
+            <strong th:text="${user.name}"></strong>
+        </div>
+
+        <div class="detail">
+            <span>Email Address</span>
+            <strong th:text="${user.email}"></strong>
+        </div>
+
+        <div class="detail">
+            <span>Account Registration Date</span>
+            <strong th:text="${user.createdAt != null ? #temporals.format(user.createdAt, 'dd MMM yyyy') : 'Not available for existing account'}"></strong>
+        </div>
+    </div>
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <p>Total Resumes Analyzed</p>
+            <h2 th:text="${totalResumes}">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Average Resume Score</p>
+            <h2 th:text="${averageScore + '%'}">0%</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Best Job Match</p>
+            <h2 th:text="${bestMatch + '%'}">0%</h2>
+        </div>
+
+    </div>
+
+    <a href="/dashboard" class="back-btn">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

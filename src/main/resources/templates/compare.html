@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Resume Comparison Studio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0f172a;
+            color: #f8fafc;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header span {
+            color: #a78bfa;
+            font-size: 13px;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        .header h1 {
+            font-size: 36px;
+            margin: 15px 0;
+        }
+
+        .header p {
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+
+        .upload-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .upload-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 18px;
+            padding: 30px;
+            transition: 0.3s;
+        }
+
+        .upload-card:hover {
+            border-color: #8b5cf6;
+            transform: translateY(-4px);
+        }
+
+        .resume-icon {
+            width: 55px;
+            height: 55px;
+            background: #312e81;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+            margin-bottom: 20px;
+        }
+
+        .upload-card h2 {
+            margin-bottom: 10px;
+        }
+
+        .upload-card p {
+            color: #94a3b8;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .upload-box {
+            border: 2px dashed #475569;
+            border-radius: 12px;
+            padding: 25px 15px;
+            text-align: center;
+        }
+
+        .upload-box input {
+            width: 100%;
+            margin-top: 15px;
+            color: #cbd5e1;
+        }
+
+        .upload-box input::file-selector-button {
+            background: #7c3aed;
+            color: white;
+            border: none;
+            padding: 9px 13px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .resume-a {
+            border-top: 4px solid #8b5cf6;
+        }
+
+        .resume-b {
+            border-top: 4px solid #06b6d4;
+        }
+
+        .compare-btn {
+            display: block;
+            width: 100%;
+            max-width: 350px;
+            margin: 30px auto;
+            padding: 16px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #7c3aed, #0891b2);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .compare-btn:hover {
+            opacity: 0.9;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            color: #a78bfa;
+            text-decoration: none;
+            margin-top: 20px;
+        }
+
+        @media(max-width: 700px) {
+            .upload-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" th:href="@{/css/theme.css}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <span>SMART RESUME ANALYTICS</span>
+
+        <h1>Resume Comparison Studio</h1>
+
+        <p>
+            Compare two resumes side by side.
+            Discover skill differences and identify improvement opportunities.
+        </p>
+    </div>
+
+    <form action="/compare" method="post" enctype="multipart/form-data">
+
+        <div class="upload-grid">
+
+            <div class="upload-card resume-a">
+
+                <div class="resume-icon">📄</div>
+
+                <h2>Resume A</h2>
+
+                <p>Upload your first resume for comparison.</p>
+
+                <div class="upload-box">
+                    <label>Select First Resume</label>
+
+                    <input type="file"
+                           name="resumeA"
+                           accept=".pdf"
+                           required>
+                </div>
+
+            </div>
+
+            <div class="upload-card resume-b">
+
+                <div class="resume-icon">📑</div>
+
+                <h2>Resume B</h2>
+
+                <p>Upload your second resume for comparison.</p>
+
+                <div class="upload-box">
+                    <label>Select Second Resume</label>
+
+                    <input type="file"
+                           name="resumeB"
+                           accept=".pdf"
+                           required>
+                </div>
+
+            </div>
+
+        </div>
+
+        <button type="submit" class="compare-btn">
+            Compare Resumes →
+        </button>
+
+    </form>
+
+    <a href="/dashboard" class="back-link">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

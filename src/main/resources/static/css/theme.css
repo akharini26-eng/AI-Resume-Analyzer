@@ -1,0 +1,193 @@
+
+
+/* =================================
+   AI RESUME ANALYZER - GLOBAL THEME
+================================= */
+
+:root {
+    --bg-main: #0f172a;
+    --bg-card: #1e293b;
+    --bg-secondary: #334155;
+    --primary: #8b5cf6;
+    --purple-light: #a78bfa;
+    --cyan: #06b6d4;
+    --cyan-light: #22d3ee;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border-color: #334155;
+}
+
+/* Global */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg-main) !important;
+    color: var(--text-main) !important;
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-main) !important;
+}
+
+/* Paragraphs and labels */
+p, label, small {
+    color: var(--text-muted);
+}
+
+/* Cards and sections */
+.card,
+.profile-card,
+.stat-card,
+.dashboard-card,
+.recommendation-card,
+.section,
+.score-card,
+.history-card {
+    background: var(--bg-card) !important;
+    color: var(--text-main) !important;
+    border: 1px solid var(--border-color);
+}
+
+/* Text inside cards */
+.card *,
+.profile-card *,
+.stat-card *,
+.dashboard-card *,
+.recommendation-card *,
+.section *,
+.score-card *,
+.history-card * {
+    color: inherit;
+}
+
+/* Links */
+a {
+    color: var(--cyan-light);
+}
+
+/* Buttons */
+button,
+.btn,
+.back-btn {
+    background: linear-gradient(
+        135deg,
+        var(--primary),
+        var(--cyan)
+    ) !important;
+    color: white !important;
+    border: none;
+}
+
+/* Form fields */
+input,
+textarea,
+select {
+    background: var(--bg-secondary) !important;
+    color: var(--text-main) !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--text-muted);
+}
+
+/* Tables */
+table {
+    color: var(--text-main);
+    border-color: var(--border-color);
+}
+
+th {
+    background: var(--bg-secondary);
+    color: var(--text-main);
+}
+
+td {
+    color: var(--text-muted);
+    border-color: var(--border-color);
+}
+
+/* Navigation */
+nav,
+.sidebar {
+    background: var(--bg-card);
+    color: var(--text-main);
+}
+
+/* Borders */
+hr {
+    border-color: var(--border-color);
+}
+
+/* Resume Analysis Page Theme */
+
+.result-container,
+.job-match-section {
+    background: #1e293b !important;
+    color: #f8fafc !important;
+    border: 1px solid #334155;
+}
+
+.score-card {
+    background: #0f172a !important;
+    color: #f8fafc !important;
+    border: 1px solid #334155;
+}
+
+.score-card h1,
+.score-card h2,
+.score-card h3 {
+    color: #a78bfa !important;
+}
+
+.result-container h1,
+.result-container h2,
+.result-container h3 {
+    color: #f8fafc !important;
+}
+
+.result-container p,
+.result-container li {
+    color: #cbd5e1 !important;
+}
+
+.skill-tag {
+    background: #312e81 !important;
+    color: #ddd6fe !important;
+}
+
+.missing-skill {
+    background: #7f1d1d !important;
+    color: #fecaca !important;
+}
+
+.recommendation-card {
+    background: #0f172a !important;
+    color: #f8fafc !important;
+    border-left: 4px solid #8b5cf6 !important;
+}
+
+.recommendation-card h3 {
+    color: #a78bfa !important;
+}
+
+.recommendation-card p {
+    color: #cbd5e1 !important;
+}
+
+.result-container textarea {
+    background: #0f172a !important;
+    color: #f8fafc !important;
+    border: 1px solid #334155 !important;
+}
+
+.feedback-section {
+    background: #1e293b;
+    color: #f8fafc;
+    padding: 20px;
+    border-radius: 12px;
+}

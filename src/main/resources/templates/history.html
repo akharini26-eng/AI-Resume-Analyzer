@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Analysis History</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fc;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #1e3a8a;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-top: 25px;
+        }
+
+        th, td {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #1e3a8a;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f1f5f9;
+        }
+
+        a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+    </style>
+    <link rel="stylesheet" th:href="@{/css/theme.css}">
+</head>
+
+<body>
+
+<h1>Resume Analysis History</h1>
+
+<a href="/dashboard">Back to Dashboard</a>
+
+
+<div class="profile-card" style="margin-bottom: 25px;">
+    <h2>Resume Performance Overview</h2>
+    <p style="color: #64748b; margin-bottom: 20px;">
+        Compare your resume score and job match percentage.
+    </p>
+
+    <canvas id="performanceChart"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script th:inline="javascript">
+    const analyses = /*[[${analyses}]]*/ [];
+
+    const labels = analyses.map((item, index) =>
+        "Resume " + (index + 1)
+    ).reverse();
+
+    const scores = analyses.map(item => item.resumeScore).reverse();
+
+    const matches = analyses.map(item =>
+        item.jobMatchPercentage
+    ).reverse();
+
+    new Chart(document.getElementById("performanceChart"), {
+        type: "line",
+        data: {
+            labels: labels,
+            datasets: [
+                {
+                    label: "Resume Score",
+                    data: scores,
+                    borderColor: "#2563eb",
+                    backgroundColor: "rgba(37,99,235,0.1)",
+                    tension: 0.3
+                },
+                {
+                    label: "Job Match",
+                    data: matches,
+                    borderColor: "#16a34a",
+                    backgroundColor: "rgba(22,163,74,0.1)",
+                    tension: 0.3
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100
+                }
+            }
+        }
+    });
+</script>
+
+<table>
+    <thead>
+        <tr>
+            <th>Resume File</th>
+            <th>Resume Score</th>
+            <th>Total Skills</th>
+            <th>Job Match</th>
+            <th>Analyzed Date</th>
+            <th>Download Report</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr th:each="item : ${analyses}">
+            <td th:text="${item.fileName}"></td>
+            <td th:text="${item.resumeScore + '/100'}"></td>
+            <td th:text="${item.totalSkills}"></td>
+            <td th:text="${item.jobMatchPercentage + '%'}"></td>
+            <td th:text="${#temporals.format(item.analyzedAt, 'dd-MM-yyyy HH:mm')}"></td>
+            <td>
+                <a th:href="@{/history/download/{id}(id=${item.id})}">
+                    Download PDF
+                </a>
+            </td>
+        </tr>
+
+        <tr th:if="${#lists.isEmpty(analyses)}">
+            <td colspan="5">No analysis history available.</td>
+        </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

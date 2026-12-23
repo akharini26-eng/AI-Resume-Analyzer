@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Resume Analysis</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5fb;
+            padding: 40px;
+            color: #172554;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #0000000a;
+            margin-top: 25px;
+        }
+
+        h1 {
+            color: #1e40af;
+            margin-bottom: 12px;
+        }
+
+        p {
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            padding: 20px;
+            border: 2px dashed #93c5fd;
+            border-radius: 10px;
+            background: #eff6ff;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 8px;
+            margin-top: 20px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 10px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 300px;
+            padding: 15px;
+            margin-top: 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            resize: vertical;
+        }
+
+        .success {
+            color: green;
+            margin-top: 20px;
+        }
+
+        .error {
+            color: red;
+            margin-top: 20px;
+        }
+
+
+        .result-container {
+            margin-top: 30px;
+            padding: 25px;
+            background: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .success-message {
+            color: #16a34a;
+            font-weight: bold;
+        }
+
+        .score-card {
+            background: #eaf1ff;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+
+        .score-card h1 {
+            color: #1d4ed8;
+            font-size: 40px;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .skill-tag {
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 10px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .result-container textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+        }
+
+
+        .job-match-section {
+            margin-top: 30px;
+            padding: 20px;
+            background: #ffffff;
+            border-radius: 12px;
+        }
+
+        .missing-skill {
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 10px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+
+        .recommendation-section {
+            margin-top: 30px;
+        }
+
+        .recommendation-card {
+            background: #f0f7ff;
+            border-left: 4px solid #2563eb;
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 8px;
+        }
+
+        .recommendation-card h3 {
+            color: #1e40af;
+            margin-bottom: 8px;
+        }
+
+        .recommendation-card p {
+            color: #334155;
+        }
+
+
+
+    </style>
+    <link rel="stylesheet" th:href="@{/css/theme.css}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>AI Resume Analyzer</h1>
+
+    <p>Upload your resume and extract its information.</p>
+
+    <div class="card">
+
+        <h2>Upload Your Resume</h2>
+
+        <p>Select your resume in PDF format.</p>
+
+        <form action="/analyze"
+              method="post"
+              enctype="multipart/form-data">
+
+            <input type="file"
+                   name="resume"
+                   accept=".pdf,application/pdf"
+                   required>
+
+            <h3>Job Description</h3>
+
+            <textarea
+                name="jobDescription"
+                placeholder="Paste the job description here..."
+                rows="7">
+            </textarea>
+
+            <button type="submit">
+                Upload & Extract Text
+            </button>
+
+        </form>
+
+        
+        <div class="result-container" th:if="${success}">
+
+            <h2>Resume Analysis Results</h2>
+
+            <p class="success-message" th:text="${success}"></p>
+
+            <div class="score-card">
+                <h3>Total Skills Identified</h3>
+                <h1 th:text="${totalSkills}">0</h1>
+            </div>
+            
+            <div class="score-card">
+                <h3>Resume Completeness Score</h3>
+
+                <h1>
+                    <span th:text="${resumeScore}">0</span>/100
+                </h1>
+            </div>
+
+
+            <div class="job-match-section">
+
+                <h2>Job Description Matching</h2>
+
+                <div class="score-card">
+                    <h3>Job Match Percentage</h3>
+
+                    <h1>
+                        <span th:text="${jobMatchPercentage}">0</span>%
+                    </h1>
+                </div>
+
+                <h3>Matched Skills</h3>
+
+                <div class="skills-container">
+                    <span class="skill-tag"
+                        th:each="skill : ${matchedSkills}"
+                        th:text="${skill}">
+                    </span>
+                </div>
+
+                <h3>Missing Skills</h3>
+
+                <div class="skills-container">
+                    <span class="missing-skill"
+                        th:each="skill : ${missingSkills}"
+                        th:text="${skill}">
+                    </span>
+                </div>
+
+
+                <div class="recommendation-section">
+
+                    <h2>Personalized Learning Recommendations</h2>
+
+                    <div class="recommendation-card"
+                        th:each="item : ${recommendations}">
+
+                        <h3 th:text="${item.skill}"></h3>
+
+                        <p th:text="${item.recommendation}"></p>
+
+                    </div>
+
+                    <p th:if="${#lists.isEmpty(recommendations)}">
+                        Great! No additional skill recommendations
+                        from the current job description.
+                    </p>
+
+                </div>
+
+
+                <!-- Resume Improvement Suggestions -->
+                <div class="recommendation-section"
+                    th:if="${improvementSuggestions != null }">
+
+                    <h2>Resume Improvement Assistant</h2>
+
+                    <p>Suggestions to improve your resume quality.</p>
+
+                    <div class="recommendation-card"
+                        th:each="suggestion : ${improvementSuggestions}">
+
+                        <h3 th:text="${suggestion.title}"></h3>
+
+                        <p th:text="${suggestion.description}"></p>
+
+                    </div>
+
+                </div>
+
+
+
+            </div>
+
+
+            <div class="feedback-section">
+                <h3>Suggestions for Improvement</h3>
+
+                <ul>
+                    <li th:each="item : ${feedback}"
+                        th:text="${item}">
+                    </li>
+                </ul>
+            </div>
+
+            <h3>Detected Skills</h3>
+
+            <div class="skills-container">
+                <span class="skill-tag"
+                    th:each="skill : ${skills}"
+                    th:text="${skill}">
+                </span>
+            </div>
+
+            <h3>Extracted Resume Text</h3>
+
+            <textarea th:text="${resumeText}"
+                    readonly
+                    rows="10"></textarea>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+</body>
+</html>
